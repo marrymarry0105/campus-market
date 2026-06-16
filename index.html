@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>캠퍼스 중고 거래 플랫폼</title>
+  <meta name="description" content="대학생 간 전공 서적, 전자기기, 생활용품을 안전하고 편리하게 거래하는 캠퍼스 중고 거래 플랫폼" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f5f9fb;
+  --surface: #ffffff;
+  --surface-soft: #eef8fb;
+  --text: #172033;
+  --muted: #697386;
+  --line: #dde8ee;
+  --primary: #12a8c4;
+  --primary-dark: #087b93;
+  --accent: #37d1a4;
+  --warning: #ffb547;
+  --danger: #e35d6a;
+  --shadow: 0 20px 60px rgba(19, 44, 63, 0.12);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(55, 209, 164, 0.18), transparent 28rem),
+    radial-gradient(circle at top right, rgba(18, 168, 196, 0.17), transparent 30rem),
+    var(--bg);
+  line-height: 1.6;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.section-shell {
+  width: min(1120px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(221, 232, 238, 0.75);
+  background: rgba(245, 249, 251, 0.86);
+  backdrop-filter: blur(20px);
+}
+
+.header-inner {
+  width: min(1180px, calc(100% - 32px));
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 10px 24px rgba(18, 168, 196, 0.25);
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #36445b;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.main-nav a,
+.mobile-nav a {
+  transition: color 0.2s ease;
+}
+
+.main-nav a:hover,
+.mobile-nav a:hover {
+  color: var(--primary-dark);
+}
+
+.auth-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.user-chip strong {
+  color: var(--text);
+}
+
+.mobile-menu,
+.mobile-nav {
+  display: none;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.danger-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.primary-btn {
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  box-shadow: 0 12px 24px rgba(18, 168, 196, 0.24);
+}
+
+.secondary-btn {
+  color: var(--primary-dark);
+  background: #e8f8fb;
+}
+
+.ghost-btn {
+  color: #36506c;
+  background: #f0f6f9;
+  border: 1px solid var(--line);
+}
+
+.danger-btn {
+  color: white;
+  background: var(--danger);
+}
+
+.primary-btn:hover,
+.secondary-btn:hover,
+.ghost-btn:hover,
+.danger-btn:hover {
+  transform: translateY(-2px);
+}
+
+.small {
+  padding: 9px 15px;
+  font-size: 13px;
+}
+
+.full {
+  width: 100%;
+}
+
+.hero {
+  min-height: calc(100vh - 76px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(330px, 0.95fr);
+  align-items: center;
+  gap: 44px;
+  padding: 76px 0 58px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  color: var(--primary-dark);
+  background: rgba(18, 168, 196, 0.11);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.hero h1,
+.section-heading h2 {
+  margin: 0;
+  line-height: 1.16;
+  letter-spacing: -0.05em;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 68px);
+}
+
+.hero p,
+.section-heading p {
+  color: var(--muted);
+}
+
+.hero-copy p {
+  max-width: 600px;
+  margin: 22px 0 30px;
+  font-size: 18px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-panel {
+  min-height: 500px;
+  padding: 24px;
+  border: 1px solid rgba(221, 232, 238, 0.85);
+  border-radius: 38px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(234, 249, 251, 0.9)),
+    var(--surface);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 18px;
+}
+
+.hero-card,
+.console-card,
+.card,
+.guide-card,
+.value-section article,
+.item-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14px 36px rgba(24, 57, 78, 0.06);
+}
+
+.hero-card {
+  padding: 24px;
+}
+
+.hero-card span,
+.hero-card small {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.hero-card strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.hero-card.highlight {
+  background: linear-gradient(135deg, rgba(18, 168, 196, 0.95), rgba(55, 209, 164, 0.92));
+  color: white;
+}
+
+.hero-card.highlight span,
+.hero-card.highlight small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.console-card {
+  padding: 18px;
+  background: #101827;
+  color: #d8f6ff;
+  align-self: end;
+}
+
+.console-card code {
+  display: block;
+  margin: 10px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.value-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 32px 0 86px;
+}
+
+.value-section article {
+  padding: 28px;
+}
+
+.value-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 16px;
+  border-radius: 15px;
+  background: var(--surface-soft);
+  font-size: 24px;
+}
+
+.value-section h3,
+.guide-card h3,
+.item-card h3 {
+  margin: 0 0 8px;
+  letter-spacing: -0.03em;
+}
+
+.value-section p,
+.guide-card p,
+.item-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.marketplace,
+.two-column,
+.guide,
+.mypage {
+  padding: 88px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.section-heading.stacked {
+  align-items: start;
+  flex-direction: column;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.section-heading p {
+  max-width: 560px;
+  margin: 0;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) 180px 180px auto;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 12px 32px rgba(24, 57, 78, 0.06);
+}
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+
+.field span {
+  color: #41506a;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  padding: 12px 14px;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: rgba(18, 168, 196, 0.8);
+  box-shadow: 0 0 0 4px rgba(18, 168, 196, 0.12);
+}
+
+.result-meta {
+  margin: 24px 4px 16px;
+  color: var(--muted);
+}
+
+.result-meta strong {
+  color: var(--primary-dark);
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.item-card {
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.item-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.item-image {
+  height: 210px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e6fbff, #edfff7);
+  color: var(--primary-dark);
+  font-size: 54px;
+  font-weight: 800;
+}
+
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-body {
+  padding: 20px;
+}
+
+.item-topline,
+.item-meta,
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-topline {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 10px;
+  background: #eef8fb;
+  color: var(--primary-dark);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.status-badge {
+  background: #f0fbf7;
+  color: #208b6c;
+}
+
+.status-badge.sold {
+  background: #fff0f1;
+  color: var(--danger);
+}
+
+.price {
+  margin: 12px 0 14px;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.item-meta {
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.item-actions {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.empty-state {
+  padding: 44px;
+  text-align: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.two-column {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 34px;
+  align-items: start;
+}
+
+.card {
+  padding: 28px;
+}
+
+.form-grid,
+.image-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.post-form {
+  display: grid;
+  gap: 16px;
+}
+
+.form-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.preview-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #f8fbfd;
+}
+
+.preview-row img {
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.guide-card {
+  padding: 28px;
+}
+
+.guide-card span {
+  display: inline-flex;
+  margin-bottom: 42px;
+  color: var(--primary);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.mypage-panel {
+  min-height: 250px;
+}
+
+.login-required {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 34px 10px;
+  text-align: center;
+}
+
+.login-required h3,
+.login-required p {
+  margin: 0;
+}
+
+.login-required p {
+  color: var(--muted);
+}
+
+.my-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.my-summary strong {
+  color: var(--primary-dark);
+  font-size: 28px;
+}
+
+.my-items-list {
+  display: grid;
+  gap: 14px;
+}
+
+.my-item {
+  display: grid;
+  grid-template-columns: 1fr 130px 130px auto;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fbfdfe;
+}
+
+.my-item strong,
+.my-item small {
+  display: block;
+}
+
+.my-item small {
+  color: var(--muted);
+}
+
+.site-footer {
+  margin-top: 46px;
+  background: #101827;
+  color: white;
+}
+
+.footer-inner {
+  padding: 34px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-inner p {
+  margin: 6px 0 0;
+  color: #a7b4c8;
+}
+
+.modal {
+  width: min(620px, calc(100% - 36px));
+  border: 0;
+  padding: 0;
+  border-radius: 28px;
+  background: transparent;
+}
+
+.modal::backdrop {
+  background: rgba(13, 23, 38, 0.58);
+  backdrop-filter: blur(7px);
+}
+
+.modal-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.modal-card h2,
+.modal-card p {
+  margin: 0;
+}
+
+.modal-card p {
+  color: var(--muted);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: #f2f6f8;
+  font-size: 22px;
+}
+
+.modal-actions {
+  margin: 0;
+  padding: 0;
+}
+
+.item-modal-card {
+  width: min(800px, 100%);
+}
+
+.modal-item-layout {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 24px;
+}
+
+.modal-image {
+  height: 300px;
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e6fbff, #edfff7);
+  color: var(--primary-dark);
+  font-size: 64px;
+  font-weight: 800;
+}
+
+.modal-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-list {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.detail-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eef3f6;
+}
+
+.detail-list span {
+  color: var(--muted);
+}
+
+.contact-panel {
+  padding: 14px;
+  border-radius: 18px;
+  background: #f1fbf8;
+  color: #176d59;
+  font-weight: 800;
+}
+
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  transform: translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  max-width: min(380px, calc(100% - 40px));
+  padding: 14px 18px;
+  border-radius: 16px;
+  color: white;
+  background: #101827;
+  box-shadow: var(--shadow);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .main-nav,
+  .auth-box .user-chip {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+  }
+
+  .auth-box {
+    margin-left: 0;
+  }
+
+  .mobile-nav.show {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto 16px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: white;
+  }
+
+  .mobile-nav a {
+    padding: 10px;
+    border-radius: 12px;
+    background: #f7fbfd;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .hero,
+  .two-column,
+  .modal-item-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding-top: 44px;
+  }
+
+  .value-section,
+  .items-grid,
+  .guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .my-item {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-shell {
+    width: min(100% - 24px, 1120px);
+  }
+
+  .header-inner {
+    width: min(100% - 24px, 1180px);
+    gap: 10px;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .auth-box .primary-btn {
+    padding: 9px 12px;
+  }
+
+  .hero-panel {
+    min-height: auto;
+    border-radius: 28px;
+  }
+
+  .mini-grid,
+  .value-section,
+  .items-grid,
+  .guide-grid,
+  .toolbar,
+  .form-grid,
+  .image-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .marketplace,
+  .two-column,
+  .guide,
+  .mypage {
+    padding: 58px 0;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="캠퍼스마켓 홈">
+        <span class="brand-mark">CM</span>
+        <span>
+          <strong>Campus Market</strong>
+          <small>캠퍼스 중고 거래 플랫폼</small>
+        </span>
+      </a>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#market">물품 보기</a>
+        <a href="#post">물품 등록</a>
+        <a href="#guide">거래 가이드</a>
+        <a href="#mypage">내 판매 관리</a>
+      </nav>
+      <button class="ghost-btn mobile-menu" id="mobileMenuBtn" type="button">메뉴</button>
+      <div class="auth-box" id="authBox">
+        <button class="primary-btn small" id="openAuthBtn" type="button">로그인</button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="모바일 메뉴">
+      <a href="#market">물품 보기</a>
+      <a href="#post">물품 등록</a>
+      <a href="#guide">거래 가이드</a>
+      <a href="#mypage">내 판매 관리</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <span class="eyebrow">대학생을 위한 안전한 직거래 공간</span>
+        <h1>전공책부터 전자기기까지,<br />캠퍼스 안에서 빠르게 거래하세요.</h1>
+        <p>
+          흩어져 있던 중고 거래 정보를 하나의 플랫폼으로 모았습니다. 학교 인증 기반 회원 관리,
+          카테고리 검색, 가격 정렬, 구매 요청, 개인 판매 관리 기능을 제공합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#market">물품 둘러보기</a>
+          <a class="secondary-btn" href="#post">내 물품 등록하기</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="서비스 요약 카드">
+        <div class="hero-card highlight">
+          <span>오늘 등록</span>
+          <strong id="todayCount">0개</strong>
+          <small>새로운 캠퍼스 거래</small>
+        </div>
+        <div class="mini-grid">
+          <div class="hero-card">
+            <span>카테고리</span>
+            <strong>6종</strong>
+          </div>
+          <div class="hero-card">
+            <span>거래 방식</span>
+            <strong>직거래</strong>
+          </div>
+        </div>
+        <div class="console-card">
+          <code>[1] 전공책 · 15,000원 · 중앙도서관</code>
+          <code>[2] 노트북 · 350,000원 · 학생회관</code>
+          <code>[3] 계산기 · 18,000원 · 공학관</code>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell value-section" aria-label="서비스 가치">
+      <article>
+        <span class="value-icon">⚡</span>
+        <h3>신속한 캠퍼스 거래</h3>
+        <p>학과·건물·기숙사 주변에서 바로 만날 수 있어 거래 시간을 줄일 수 있습니다.</p>
+      </article>
+      <article>
+        <span class="value-icon">♻️</span>
+        <h3>자원 절약 순환</h3>
+        <p>학기마다 버려지는 교재와 물품을 다시 사용해 불필요한 낭비를 줄입니다.</p>
+      </article>
+      <article>
+        <span class="value-icon">💳</span>
+        <h3>생활비 부담 완화</h3>
+        <p>새 상품보다 부담 없는 가격으로 필요한 물품을 구매할 수 있습니다.</p>
+      </article>
+    </section>
+
+    <section class="section-shell marketplace" id="market">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Marketplace</span>
+          <h2>전체 물품 목록</h2>
+        </div>
+        <p>검색어, 카테고리, 가격 정렬을 활용해 원하는 물품을 빠르게 찾아보세요.</p>
+      </div>
+
+      <div class="toolbar" role="search">
+        <label class="field search-field">
+          <span>검색</span>
+          <input id="searchInput" type="search" placeholder="물품명, 설명, 장소 검색" />
+        </label>
+        <label class="field">
+          <span>카테고리</span>
+          <select id="categoryFilter">
+            <option value="all">전체</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>가격 정렬</span>
+          <select id="sortSelect">
+            <option value="newest">최신순</option>
+            <option value="priceLow">낮은 가격순</option>
+            <option value="priceHigh">높은 가격순</option>
+          </select>
+        </label>
+        <button class="ghost-btn" id="resetBtn" type="button">초기화</button>
+      </div>
+
+      <div class="result-meta">
+        <strong id="resultCount">0</strong>
+        <span>개의 물품이 검색되었습니다.</span>
+      </div>
+      <div class="items-grid" id="itemsGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <strong>검색 결과가 없습니다.</strong>
+        <p>다른 검색어를 입력하거나 카테고리를 전체로 변경해 보세요.</p>
+      </div>
+    </section>
+
+    <section class="section-shell two-column" id="post">
+      <div class="section-heading stacked">
+        <span class="eyebrow">Post Item</span>
+        <h2>물품 정보 등록</h2>
+        <p>로그인 후 판매할 물품 정보를 입력하면 목록에 바로 반영됩니다. 사진은 파일을 업로드하거나 이미지 주소를 사용할 수 있습니다.</p>
+      </div>
+      <form class="post-form card" id="postForm">
+        <div class="form-grid">
+          <label class="field">
+            <span>물품명 *</span>
+            <input id="titleInput" type="text" placeholder="예: 데이터 분석 전공책" required />
+          </label>
+          <label class="field">
+            <span>카테고리 *</span>
+            <select id="categoryInput" required></select>
+          </label>
+          <label class="field">
+            <span>판매 희망 가격 *</span>
+            <input id="priceInput" type="number" min="0" step="1000" placeholder="15000" required />
+          </label>
+          <label class="field">
+            <span>상품 상태 *</span>
+            <select id="conditionInput" required>
+              <option value="거의 새것">거의 새것</option>
+              <option value="좋음">좋음</option>
+              <option value="사용감 있음">사용감 있음</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>거래 장소 *</span>
+            <input id="locationInput" type="text" placeholder="예: 중앙도서관 앞" required />
+          </label>
+          <label class="field">
+            <span>연락처 *</span>
+            <input id="contactInput" type="tel" placeholder="010-0000-0000" required />
+          </label>
+        </div>
+        <label class="field">
+          <span>상세 설명 *</span>
+          <textarea id="descriptionInput" rows="5" placeholder="구매 시기, 사용 기간, 흠집 여부, 거래 가능 시간 등을 적어 주세요." required></textarea>
+        </label>
+        <div class="image-inputs">
+          <label class="field">
+            <span>사진 업로드</span>
+            <input id="imageFileInput" type="file" accept="image/*" />
+          </label>
+          <label class="field">
+            <span>또는 이미지 주소</span>
+            <input id="imageUrlInput" type="url" placeholder="https://example.com/image.jpg" />
+          </label>
+        </div>
+        <div class="preview-row" id="previewRow" hidden>
+          <img id="imagePreview" alt="등록 이미지 미리보기" />
+          <button class="ghost-btn" id="clearImageBtn" type="button">사진 삭제</button>
+        </div>
+        <button class="primary-btn full" type="submit">물품 등록하기</button>
+        <p class="form-note">※ 로그인하지 않은 경우 등록 전 로그인 창이 열립니다.</p>
+      </form>
+    </section>
+
+    <section class="section-shell guide" id="guide">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Safe Trade</span>
+          <h2>안전 거래 가이드</h2>
+        </div>
+        <p>학내 구성원 간 거래라도 기본적인 확인 절차가 필요합니다.</p>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span>01</span>
+          <h3>학교 인증 정보 확인</h3>
+          <p>판매자 이름과 학번 정보를 확인하고, 지나치게 낮은 가격의 물품은 한 번 더 문의하세요.</p>
+        </article>
+        <article class="guide-card">
+          <span>02</span>
+          <h3>공개된 장소에서 직거래</h3>
+          <p>도서관, 학생회관, 학과 사무실 앞처럼 사람들이 많은 장소를 선택하는 것이 안전합니다.</p>
+        </article>
+        <article class="guide-card">
+          <span>03</span>
+          <h3>거래 전 상태 확인</h3>
+          <p>전자기기는 작동 여부를 확인하고, 교재는 필기·찢김·오염 상태를 직접 살펴보세요.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-shell mypage" id="mypage">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">My Page</span>
+          <h2>내 판매 관리</h2>
+        </div>
+        <p>로그인한 학번으로 등록한 물품의 가격, 상태, 설명을 수정하거나 삭제할 수 있습니다.</p>
+      </div>
+      <div class="mypage-panel card" id="mypagePanel">
+        <div class="login-required" id="mypageLoginRequired">
+          <h3>로그인이 필요합니다.</h3>
+          <p>내가 등록한 판매 물품을 관리하려면 먼저 로그인해 주세요.</p>
+          <button class="primary-btn" id="mypageLoginBtn" type="button">로그인하기</button>
+        </div>
+        <div id="myItemsArea" hidden>
+          <div class="my-summary">
+            <strong id="myItemCount">0개</strong>
+            <span>등록한 판매 물품</span>
+          </div>
+          <div class="my-items-list" id="myItemsList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <div>
+        <strong>Campus Market</strong>
+        <p>PRD 기반 바이브코딩 결과물 · GitHub Pages 배포 가능</p>
+      </div>
+      <a href="#home">맨 위로</a>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="authModal" aria-labelledby="authTitle">
+    <form method="dialog" class="modal-card" id="authForm">
+      <button class="modal-close" value="cancel" aria-label="닫기">×</button>
+      <span class="eyebrow">Campus Member</span>
+      <h2 id="authTitle">회원가입 및 로그인</h2>
+      <p>학번, 이름, 연락처를 입력하면 로컬 브라우저에 회원 정보가 저장됩니다.</p>
+      <label class="field">
+        <span>학번 *</span>
+        <input id="studentIdInput" type="text" placeholder="예: 2024130000" required />
+      </label>
+      <label class="field">
+        <span>이름 *</span>
+        <input id="nameInput" type="text" placeholder="이름" required />
+      </label>
+      <label class="field">
+        <span>전화번호 *</span>
+        <input id="phoneInput" type="tel" placeholder="010-0000-0000" required />
+      </label>
+      <menu class="modal-actions">
+        <button class="primary-btn full" type="submit">시작하기</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="itemModal" aria-labelledby="itemModalTitle">
+    <div class="modal-card item-modal-card">
+      <button class="modal-close" id="closeItemModal" type="button" aria-label="닫기">×</button>
+      <div id="itemModalContent"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+const STORAGE_KEY = "campusMarketItemsV1";
+const USER_KEY = "campusMarketCurrentUserV1";
+const CATEGORIES = ["전공 서적", "전자기기", "생활용품", "문구", "의류", "기타"];
+
+const seedItems = [
+  {
+    id: cryptoRandomId(),
+    title: "데이터 분석 입문 전공책",
+    category: "전공 서적",
+    price: 15000,
+    condition: "좋음",
+    location: "중앙도서관 1층",
+    description: "필기 조금 있지만 전체적으로 깨끗합니다. 이번 학기 수업 교재로 사용했습니다.",
+    contact: "010-1234-5678",
+    sellerName: "김민지",
+    sellerId: "2024130001",
+    image: "",
+    status: "판매중",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 3).toISOString()
+  },
+  {
+    id: cryptoRandomId(),
+    title: "LG 그램 노트북 14인치",
+    category: "전자기기",
+    price: 350000,
+    condition: "사용감 있음",
+    location: "학생회관 앞",
+    description: "문서 작업과 영상 시청용으로 사용했습니다. 충전기 포함이고 배터리는 보통입니다.",
+    contact: "010-2222-3355",
+    sellerName: "이준호",
+    sellerId: "2023123456",
+    image: "",
+    status: "판매중",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString()
+  },
+  {
+    id: cryptoRandomId(),
+    title: "공학용 계산기",
+    category: "문구",
+    price: 18000,
+    condition: "좋음",
+    location: "공학관 로비",
+    description: "시험 준비용으로 잠깐 사용했습니다. 정상 작동합니다.",
+    contact: "010-4444-1212",
+    sellerName: "박서연",
+    sellerId: "2022111111",
+    image: "",
+    status: "판매중",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString()
+  },
+  {
+    id: cryptoRandomId(),
+    title: "책상 스탠드 조명",
+    category: "생활용품",
+    price: 9000,
+    condition: "거의 새것",
+    location: "기숙사 정문",
+    description: "밝기 조절 가능합니다. 이사 때문에 판매합니다.",
+    contact: "010-5555-0909",
+    sellerName: "최유나",
+    sellerId: "2024543210",
+    image: "",
+    status: "예약중",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 34).toISOString()
+  },
+  {
+    id: cryptoRandomId(),
+    title: "겨울 코트",
+    category: "의류",
+    price: 32000,
+    condition: "좋음",
+    location: "정문 카페 앞",
+    description: "사이즈 M, 드라이클리닝 완료했습니다. 두껍고 따뜻합니다.",
+    contact: "010-8888-7777",
+    sellerName: "한지우",
+    sellerId: "2024000777",
+    image: "",
+    status: "판매중",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 50).toISOString()
+  }
+];
+
+let items = loadItems();
+let currentUser = loadUser();
+let uploadedImageData = "";
+let activeItemId = null;
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+const itemsGrid = $("#itemsGrid");
+const resultCount = $("#resultCount");
+const emptyState = $("#emptyState");
+const searchInput = $("#searchInput");
+const categoryFilter = $("#categoryFilter");
+const sortSelect = $("#sortSelect");
+const resetBtn = $("#resetBtn");
+const categoryInput = $("#categoryInput");
+const authModal = $("#authModal");
+const itemModal = $("#itemModal");
+const itemModalContent = $("#itemModalContent");
+const authForm = $("#authForm");
+const postForm = $("#postForm");
+const authBox = $("#authBox");
+const imageFileInput = $("#imageFileInput");
+const imageUrlInput = $("#imageUrlInput");
+const previewRow = $("#previewRow");
+const imagePreview = $("#imagePreview");
+const toast = $("#toast");
+
+init();
+
+function init() {
+  hydrateCategories();
+  bindEvents();
+  renderAuth();
+  renderItems();
+  renderMyPage();
+  updateTodayCount();
+}
+
+function hydrateCategories() {
+  CATEGORIES.forEach((category) => {
+    const filterOption = document.createElement("option");
+    filterOption.value = category;
+    filterOption.textContent = category;
+    categoryFilter.appendChild(filterOption);
+
+    const inputOption = document.createElement("option");
+    inputOption.value = category;
+    inputOption.textContent = category;
+    categoryInput.appendChild(inputOption);
+  });
+}
+
+function bindEvents() {
+  $("#openAuthBtn")?.addEventListener("click", openAuthModal);
+  $("#mypageLoginBtn")?.addEventListener("click", openAuthModal);
+  $("#mobileMenuBtn").addEventListener("click", () => $("#mobileNav").classList.toggle("show"));
+
+  [searchInput, categoryFilter, sortSelect].forEach((element) => {
+    element.addEventListener("input", renderItems);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    categoryFilter.value = "all";
+    sortSelect.value = "newest";
+    renderItems();
+  });
+
+  authForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const user = {
+      studentId: $("#studentIdInput").value.trim(),
+      name: $("#nameInput").value.trim(),
+      phone: $("#phoneInput").value.trim()
+    };
+
+    if (!user.studentId || !user.name || !user.phone) {
+      showToast("필수 정보를 모두 입력해 주세요.");
+      return;
+    }
+
+    currentUser = user;
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    renderAuth();
+    renderMyPage();
+    authModal.close();
+    document.body.classList.remove("modal-open");
+    showToast(`${user.name}님, 로그인되었습니다.`);
+  });
+
+  authModal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  itemModal.addEventListener("close", () => document.body.classList.remove("modal-open"));
+  $("#closeItemModal").addEventListener("click", () => itemModal.close());
+
+  postForm.addEventListener("submit", handlePostSubmit);
+  imageFileInput.addEventListener("change", handleImageFile);
+  imageUrlInput.addEventListener("input", handleImageUrl);
+  $("#clearImageBtn").addEventListener("click", clearImagePreview);
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    const detailButton = target.closest("[data-detail]");
+    const requestButton = target.closest("[data-request]");
+    const deleteButton = target.closest("[data-delete]");
+    const updateButton = target.closest("[data-update]");
+
+    if (detailButton) openItemDetail(detailButton.dataset.detail);
+    if (requestButton) requestPurchase(requestButton.dataset.request);
+    if (deleteButton) deleteMyItem(deleteButton.dataset.delete);
+    if (updateButton) updateMyItem(updateButton.dataset.update);
+  });
+}
+
+function loadItems() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(seedItems));
+    return [...seedItems];
+  }
+
+  try {
+    return JSON.parse(saved);
+  } catch {
+    return [...seedItems];
+  }
+}
+
+function loadUser() {
+  const saved = localStorage.getItem(USER_KEY);
+  if (!saved) return null;
+  try {
+    return JSON.parse(saved);
+  } catch {
+    return null;
+  }
+}
+
+function saveItems() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function renderAuth() {
+  authBox.innerHTML = "";
+
+  if (!currentUser) {
+    const button = document.createElement("button");
+    button.className = "primary-btn small";
+    button.type = "button";
+    button.textContent = "로그인";
+    button.addEventListener("click", openAuthModal);
+    authBox.appendChild(button);
+    return;
+  }
+
+  const chip = document.createElement("div");
+  chip.className = "user-chip";
+  chip.innerHTML = `<strong>${escapeHtml(currentUser.name)}</strong><span>${escapeHtml(currentUser.studentId)}</span>`;
+
+  const logout = document.createElement("button");
+  logout.className = "ghost-btn small";
+  logout.type = "button";
+  logout.textContent = "로그아웃";
+  logout.addEventListener("click", () => {
+    currentUser = null;
+    localStorage.removeItem(USER_KEY);
+    renderAuth();
+    renderMyPage();
+    showToast("로그아웃되었습니다.");
+  });
+
+  authBox.append(chip, logout);
+}
+
+function renderItems() {
+  const query = searchInput.value.trim().toLowerCase();
+  const category = categoryFilter.value;
+  const sort = sortSelect.value;
+
+  let filtered = items.filter((item) => {
+    const haystack = `${item.title} ${item.description} ${item.location} ${item.category}`.toLowerCase();
+    const matchesQuery = !query || haystack.includes(query);
+    const matchesCategory = category === "all" || item.category === category;
+    return matchesQuery && matchesCategory;
+  });
+
+  if (sort === "priceLow") filtered = filtered.sort((a, b) => a.price - b.price);
+  if (sort === "priceHigh") filtered = filtered.sort((a, b) => b.price - a.price);
+  if (sort === "newest") filtered = filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  resultCount.textContent = filtered.length;
+  emptyState.hidden = filtered.length !== 0;
+
+  itemsGrid.innerHTML = filtered.map(renderItemCard).join("");
+}
+
+function renderItemCard(item) {
+  const soldClass = item.status === "판매완료" ? " sold" : "";
+  return `
+    <article class="item-card">
+      <div class="item-image">${renderImage(item)}</div>
+      <div class="item-body">
+        <div class="item-topline">
+          <span class="badge">${escapeHtml(item.category)}</span>
+          <span class="badge status-badge${soldClass}">${escapeHtml(item.status)}</span>
+        </div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${truncate(escapeHtml(item.description), 56)}</p>
+        <div class="price">${formatPrice(item.price)}</div>
+        <div class="item-meta">
+          <span>📍 ${escapeHtml(item.location)}</span>
+          <span>👤 ${escapeHtml(item.sellerName)}</span>
+          <span>🕒 ${formatDate(item.createdAt)}</span>
+        </div>
+        <div class="item-actions">
+          <button class="ghost-btn small" type="button" data-detail="${item.id}">상세 보기</button>
+          <button class="primary-btn small" type="button" data-request="${item.id}" ${item.status === "판매완료" ? "disabled" : ""}>구매 요청</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderImage(item) {
+  if (item.image) {
+    return `<img src="${escapeAttribute(item.image)}" alt="${escapeAttribute(item.title)} 이미지" onerror="this.replaceWith(document.createTextNode('${getCategoryEmoji(item.category)}'))" />`;
+  }
+  return `<span aria-hidden="true">${getCategoryEmoji(item.category)}</span>`;
+}
+
+function openAuthModal() {
+  if (currentUser) {
+    $("#studentIdInput").value = currentUser.studentId;
+    $("#nameInput").value = currentUser.name;
+    $("#phoneInput").value = currentUser.phone;
+  }
+  authModal.showModal();
+  document.body.classList.add("modal-open");
+}
+
+function handlePostSubmit(event) {
+  event.preventDefault();
+
+  if (!currentUser) {
+    showToast("물품 등록을 위해 먼저 로그인해 주세요.");
+    openAuthModal();
+    return;
+  }
+
+  const imageUrl = imageUrlInput.value.trim();
+  const item = {
+    id: cryptoRandomId(),
+    title: $("#titleInput").value.trim(),
+    category: $("#categoryInput").value,
+    price: Number($("#priceInput").value),
+    condition: $("#conditionInput").value,
+    location: $("#locationInput").value.trim(),
+    description: $("#descriptionInput").value.trim(),
+    contact: $("#contactInput").value.trim(),
+    sellerName: currentUser.name,
+    sellerId: currentUser.studentId,
+    image: uploadedImageData || imageUrl,
+    status: "판매중",
+    createdAt: new Date().toISOString()
+  };
+
+  if (!item.title || !item.price || !item.location || !item.description || !item.contact) {
+    showToast("필수 정보를 모두 입력해 주세요.");
+    return;
+  }
+
+  items = [item, ...items];
+  saveItems();
+  postForm.reset();
+  clearImagePreview();
+  renderItems();
+  renderMyPage();
+  updateTodayCount();
+  showToast("물품이 성공적으로 등록되었습니다.");
+  location.hash = "#market";
+}
+
+function handleImageFile(event) {
+  const file = event.target.files?.[0];
+  if (!file) return;
+
+  if (file.size > 1024 * 1024 * 2) {
+    showToast("이미지 파일은 2MB 이하만 등록할 수 있습니다.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    uploadedImageData = reader.result;
+    imageUrlInput.value = "";
+    updateImagePreview(uploadedImageData);
+  };
+  reader.readAsDataURL(file);
+}
+
+function handleImageUrl(event) {
+  const url = event.target.value.trim();
+  if (!url) {
+    if (!uploadedImageData) clearImagePreview();
+    return;
+  }
+  uploadedImageData = "";
+  imageFileInput.value = "";
+  updateImagePreview(url);
+}
+
+function updateImagePreview(src) {
+  imagePreview.src = src;
+  previewRow.hidden = false;
+}
+
+function clearImagePreview() {
+  uploadedImageData = "";
+  imagePreview.removeAttribute("src");
+  previewRow.hidden = true;
+  imageFileInput.value = "";
+  imageUrlInput.value = "";
+}
+
+function openItemDetail(id) {
+  activeItemId = id;
+  const item = items.find((entry) => entry.id === id);
+  if (!item) return;
+
+  itemModalContent.innerHTML = `
+    <div class="modal-item-layout">
+      <div class="modal-image">${renderImage(item)}</div>
+      <div>
+        <span class="badge">${escapeHtml(item.category)}</span>
+        <h2 id="itemModalTitle">${escapeHtml(item.title)}</h2>
+        <p>${escapeHtml(item.description)}</p>
+        <div class="detail-list">
+          <div><span>가격</span><strong>${formatPrice(item.price)}</strong></div>
+          <div><span>상품 상태</span><strong>${escapeHtml(item.condition)}</strong></div>
+          <div><span>거래 장소</span><strong>${escapeHtml(item.location)}</strong></div>
+          <div><span>판매자</span><strong>${escapeHtml(item.sellerName)} · ${escapeHtml(item.sellerId)}</strong></div>
+          <div><span>등록일</span><strong>${formatDate(item.createdAt)}</strong></div>
+          <div><span>거래 상태</span><strong>${escapeHtml(item.status)}</strong></div>
+        </div>
+        <div id="contactPanel" class="contact-panel" hidden></div>
+        <div class="item-actions">
+          <button class="primary-btn" type="button" data-request="${item.id}">구매 요청 및 연락처 보기</button>
+          <button class="ghost-btn" type="button" onclick="document.querySelector('#itemModal').close()">닫기</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  itemModal.showModal();
+  document.body.classList.add("modal-open");
+}
+
+function requestPurchase(id) {
+  const item = items.find((entry) => entry.id === id);
+  if (!item) return;
+
+  if (!currentUser) {
+    showToast("구매 요청을 위해 먼저 로그인해 주세요.");
+    openAuthModal();
+    return;
+  }
+
+  if (item.sellerId === currentUser.studentId) {
+    showToast("본인이 등록한 물품에는 구매 요청을 보낼 수 없습니다.");
+    return;
+  }
+
+  const panel = $("#contactPanel");
+  if (panel) {
+    panel.hidden = false;
+    panel.innerHTML = `판매자 연락처: ${escapeHtml(item.contact)}<br />판매자에게 "${escapeHtml(item.title)} 구매 희망"이라고 문의해 보세요.`;
+  }
+
+  showToast("구매 요청이 생성되었습니다. 판매자 연락처를 확인해 주세요.");
+  if (!itemModal.open) openItemDetail(id);
+}
+
+function renderMyPage() {
+  const loginRequired = $("#mypageLoginRequired");
+  const myItemsArea = $("#myItemsArea");
+  const myItemsList = $("#myItemsList");
+  const myItemCount = $("#myItemCount");
+
+  if (!currentUser) {
+    loginRequired.hidden = false;
+    myItemsArea.hidden = true;
+    return;
+  }
+
+  const myItems = items.filter((item) => item.sellerId === currentUser.studentId);
+  loginRequired.hidden = true;
+  myItemsArea.hidden = false;
+  myItemCount.textContent = `${myItems.length}개`;
+
+  if (myItems.length === 0) {
+    myItemsList.innerHTML = `<div class="empty-state"><strong>아직 등록한 물품이 없습니다.</strong><p>위 등록 폼에서 판매할 물품을 등록해 보세요.</p></div>`;
+    return;
+  }
+
+  myItemsList.innerHTML = myItems.map((item) => `
+    <div class="my-item">
+      <div>
+        <strong>${escapeHtml(item.title)}</strong>
+        <small>${escapeHtml(item.category)} · ${escapeHtml(item.location)}</small>
+      </div>
+      <label class="field">
+        <span>가격</span>
+        <input type="number" min="0" step="1000" value="${item.price}" data-price-input="${item.id}" />
+      </label>
+      <label class="field">
+        <span>상태</span>
+        <select data-status-input="${item.id}">
+          ${["판매중", "예약중", "판매완료"].map((status) => `<option value="${status}" ${item.status === status ? "selected" : ""}>${status}</option>`).join("")}
+        </select>
+      </label>
+      <div class="item-actions">
+        <button class="primary-btn small" type="button" data-update="${item.id}">수정</button>
+        <button class="danger-btn small" type="button" data-delete="${item.id}">삭제</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function updateMyItem(id) {
+  const priceInput = document.querySelector(`[data-price-input="${id}"]`);
+  const statusInput = document.querySelector(`[data-status-input="${id}"]`);
+  const item = items.find((entry) => entry.id === id);
+  if (!item || !priceInput || !statusInput) return;
+
+  item.price = Number(priceInput.value);
+  item.status = statusInput.value;
+  saveItems();
+  renderItems();
+  renderMyPage();
+  showToast("판매 정보가 수정되었습니다.");
+}
+
+function deleteMyItem(id) {
+  if (!confirm("정말 이 물품을 삭제하시겠습니까?")) return;
+  items = items.filter((item) => item.id !== id);
+  saveItems();
+  renderItems();
+  renderMyPage();
+  updateTodayCount();
+  showToast("물품이 삭제되었습니다.");
+}
+
+function updateTodayCount() {
+  const today = new Date().toDateString();
+  const count = items.filter((item) => new Date(item.createdAt).toDateString() === today).length;
+  $("#todayCount").textContent = `${count}개`;
+}
+
+function formatPrice(value) {
+  return `${Number(value).toLocaleString("ko-KR")}원`;
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  return date.toLocaleDateString("ko-KR", { month: "short", day: "numeric" });
+}
+
+function truncate(text, max) {
+  return text.length > max ? `${text.slice(0, max)}...` : text;
+}
+
+function getCategoryEmoji(category) {
+  const emojiMap = {
+    "전공 서적": "📚",
+    "전자기기": "💻",
+    "생활용품": "💡",
+    "문구": "✏️",
+    "의류": "🧥",
+    "기타": "🛍️"
+  };
+  return emojiMap[category] || "🛍️";
+}
+
+function cryptoRandomId() {
+  if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
+  return `item-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function escapeAttribute(value) {
+  return escapeHtml(value).replaceAll("`", "&#096;");
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+</script>
+</body>
+</html>
